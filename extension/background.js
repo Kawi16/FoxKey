@@ -5,7 +5,7 @@ import { qrDataUri } from './lib/qr.js';
 import { validRpId } from './lib/rpid.js';
 
 const HOST = 'foxkey_bridge';
-const HOST_MIN_VERSION = '0.3.0';
+const HOST_MIN_VERSION = '0.3.1';
 const GENERIC = 'The operation either timed out or was not allowed.';
 const MAX_TUNNEL_MESSAGE = 1 << 20;
 
