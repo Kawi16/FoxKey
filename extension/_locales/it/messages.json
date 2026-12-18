@@ -1,0 +1,218 @@
+{
+  "extDescription": {
+    "message": "Accedi con le passkey del telefono tramite QR code (FIDO hybrid) su Firefox e Zen per Linux. Richiede un piccolo bridge Bluetooth open source."
+  },
+  "overlayCreate": {
+    "message": "Crea una passkey con il telefono"
+  },
+  "overlayGet": {
+    "message": "Accedi con la passkey del telefono"
+  },
+  "overlayStarting": {
+    "message": "Preparazione in corso…"
+  },
+  "overlayWaitingPhone": {
+    "message": "Inquadra il QR con la fotocamera del telefono. Bluetooth deve essere attivo su entrambi i dispositivi."
+  },
+  "overlayPhoneConnected": {
+    "message": "Telefono collegato."
+  },
+  "overlayWaitingUser": {
+    "message": "Conferma l’operazione sul telefono…"
+  },
+  "overlayOther": {
+    "message": "Usa un altro metodo"
+  },
+  "overlayCancel": {
+    "message": "Annulla"
+  },
+  "overlayLost": {
+    "message": "Il bridge si è interrotto."
+  },
+  "overlayQrAlt": {
+    "message": "Codice QR"
+  },
+  "setupTagline": {
+    "message": "Accedi ai siti con le passkey del telefono."
+  },
+  "setupCheckingTitle": {
+    "message": "Cerco il programma per il Bluetooth…"
+  },
+  "setupOkTitle": {
+    "message": "È tutto pronto"
+  },
+  "setupOkBody": {
+    "message": "Il programma per il Bluetooth è installato (versione $1). La prossima volta che un sito ti chiede una passkey, in Firefox comparirà un QR code."
+  },
+  "setupMissingTitle": {
+    "message": "Manca ancora un passaggio"
+  },
+  "setupMissingBody": {
+    "message": "FoxKey ha bisogno di un piccolo programma per usare il Bluetooth del computer. Finché non lo installi, i siti continueranno a usare il normale accesso di Firefox."
+  },
+  "setupOldTitle": {
+    "message": "Il programma va aggiornato"
+  },
+  "setupOldBody": {
+    "message": "Hai la versione $1, ma FoxKey richiede almeno la $2. Installa la nuova allo stesso modo: sostituisce quella vecchia."
+  },
+  "setupUnknownVersion": {
+    "message": "una versione sconosciuta"
+  },
+  "setupDownload": {
+    "message": "Scarica il programma"
+  },
+  "setupRecheck": {
+    "message": "Ricontrolla"
+  },
+  "setupInstallTitle": {
+    "message": "Installa il programma"
+  },
+  "setupInstall1": {
+    "message": "Scarica foxkey-bridge-….tar.gz dalla pagina delle release."
+  },
+  "setupInstall2": {
+    "message": "Apri un terminale nella cartella in cui l’hai salvato e lancia:"
+  },
+  "setupInstall3": {
+    "message": "Torna qui e premi “Ricontrolla”. Non serve riavviare Firefox."
+  },
+  "setupCopy": {
+    "message": "Copia"
+  },
+  "setupCopied": {
+    "message": "Copiato"
+  },
+  "setupInstallNote": {
+    "message": "Servono BlueZ e un adattatore Bluetooth con supporto BLE. Non servono permessi di root. Firefox installato come Snap non può avviare il programma; la versione Flatpak richiede un passaggio in più, spiegato nel README."
+  },
+  "setupHowTitle": {
+    "message": "Come funziona l’accesso"
+  },
+  "setupHow1": {
+    "message": "Su un sito, scegli di accedere con una passkey."
+  },
+  "setupHow2": {
+    "message": "Inquadra il QR code che compare con la fotocamera del telefono."
+  },
+  "setupHow3": {
+    "message": "Conferma sul telefono. Il Bluetooth deve essere acceso su entrambi i dispositivi."
+  },
+  "setupWhyTitle": {
+    "message": "Perché FoxKey ha bisogno di un programma a parte?"
+  },
+  "setupWhy1": {
+    "message": "Il telefono dimostra di essere accanto al computer tramite Bluetooth, ma Firefox non permette alle estensioni di usare il Bluetooth. Il programma serve solo a questo."
+  },
+  "setupWhy2": {
+    "message": "Ascolta il segnale Bluetooth del telefono e lo passa a FoxKey. Non vede mai le tue passkey, non sa quali siti visiti e non si collega a internet. Tutto il resto avviene dentro FoxKey, e il codice è pubblico."
+  },
+  "setupSource": {
+    "message": "Codice sorgente"
+  },
+  "setupReport": {
+    "message": "Segnala un problema"
+  },
+  "errBluetoothOff": {
+    "message": "Il Bluetooth del computer è spento."
+  },
+  "errNoAdapter": {
+    "message": "Nessun adattatore Bluetooth trovato (bluetoothd è attivo?)."
+  },
+  "errBluetoothUnavailable": {
+    "message": "Bluetooth non disponibile: $1"
+  },
+  "errBridgeClosed": {
+    "message": "Il bridge Bluetooth si è chiuso inaspettatamente."
+  },
+  "errTunnelConnect": {
+    "message": "Connessione al tunnel server non riuscita."
+  },
+  "errTunnelNoResponse": {
+    "message": "Il tunnel server non risponde."
+  },
+  "errPhoneDisconnected": {
+    "message": "Connessione col telefono chiusa (codice $1)."
+  },
+  "errInvalidOptions": {
+    "message": "Opzioni non valide: $1"
+  },
+  "errBadResponse": {
+    "message": "Risposta del telefono non valida."
+  },
+  "errBadCrypto": {
+    "message": "Cifratura non valida: il telefono ha risposto con dati inattesi."
+  },
+  "errInternalBridge": {
+    "message": "Errore interno (dettagli nella console)."
+  },
+  "errReplaced": {
+    "message": "Sostituita da una nuova richiesta."
+  },
+  "errInvalidUrl": {
+    "message": "URL non valido."
+  },
+  "errInsecureContext": {
+    "message": "Contesto non sicuro."
+  },
+  "errTabNotActive": {
+    "message": "La scheda non è in primo piano."
+  },
+  "errBadRpId": {
+    "message": "L’RP ID non è valido per questa origine."
+  },
+  "errMissingChallenge": {
+    "message": "Challenge mancante."
+  },
+  "errInternal": {
+    "message": "Errore interno."
+  },
+  "errPhoneNotDetected": {
+    "message": "Tempo scaduto: il telefono non è stato rilevato."
+  },
+  "errHandshakeTimeout": {
+    "message": "Il telefono non ha risposto all’handshake."
+  },
+  "errConnectTimeout": {
+    "message": "Il telefono non ha completato la connessione."
+  },
+  "errConfirmTimeout": {
+    "message": "Tempo scaduto: nessuna conferma dal telefono."
+  },
+  "errPhoneClosed": {
+    "message": "Il telefono ha chiuso la connessione."
+  },
+  "errTimeout": {
+    "message": "Tempo scaduto."
+  },
+  "errTunnel": {
+    "message": "Connessione col telefono non riuscita."
+  },
+  "errProtocol": {
+    "message": "Il telefono ha inviato un messaggio inatteso."
+  },
+  "errBluetooth": {
+    "message": "Errore Bluetooth."
+  },
+  "errCtapExists": {
+    "message": "Una passkey per questo sito esiste già sul telefono."
+  },
+  "errCtapAlg": {
+    "message": "Algoritmo non supportato dal telefono."
+  },
+  "errCtapDenied": {
+    "message": "Operazione rifiutata sul telefono."
+  },
+  "errCtapNoCred": {
+    "message": "Nessuna passkey per questo sito sul telefono."
+  },
+  "errCtapTimeout": {
+    "message": "Tempo scaduto sul telefono."
+  },
+  "errCtapNotAllowed": {
+    "message": "Operazione non consentita dal telefono."
+  },
+  "errCtapUnknown": {
+    "message": "Errore CTAP $1 dal telefono."
+  }
+}

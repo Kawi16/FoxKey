@@ -1,0 +1,9 @@
+# Shell scripts must keep Unix line endings, or bash fails on Linux.
+*.sh text eol=lf
+# Keep everything else consistent too.
+*.js text eol=lf
+*.json text eol=lf
+*.go text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.css text eol=lf

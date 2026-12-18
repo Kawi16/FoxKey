@@ -1,0 +1,242 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --ink: #1b2231;
+  --muted: #586174;
+  --line: #d6dbe4;
+  --accent: #2456d3;
+  --accent-ink: #ffffff;
+  --ok: #1d8656;
+  --off: #c2362e;
+  --wait: #8a93a6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151922;
+    --surface: #1e2430;
+    --ink: #e7eaf0;
+    --muted: #9aa3b4;
+    --line: #2f3646;
+    --accent: #7ea4ff;
+    --accent-ink: #0f1420;
+    --ok: #4fc58d;
+    --off: #ff7b70;
+    --wait: #6c768a;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Cantarell, Ubuntu, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 38rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 3rem;
+}
+
+h1, h2 { line-height: 1.2; margin: 0; }
+p { margin: 0 0 0.75rem; }
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Header */
+
+.brand h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.brand p {
+  color: var(--muted);
+  font-size: 1.125rem;
+  margin-top: 0.25rem;
+}
+
+/* Status: the one bold element on the page */
+
+.status {
+  margin: 2rem 0 2.75rem;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.link {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin-bottom: 1.25rem;
+  --state: var(--wait);
+}
+.device rect, .device path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.wire {
+  stroke: var(--state);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  transition: stroke 0.3s;
+}
+.badge circle { fill: var(--surface); stroke: var(--state); stroke-width: 3; transition: stroke 0.3s; }
+.mark { fill: none; stroke: var(--state); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; display: none; }
+
+.status[data-state="checking"] .link { --state: var(--wait); }
+.status[data-state="checking"] .wire { animation: flow 1.2s linear infinite; }
+.status[data-state="checking"] .mark-wait { display: inline; stroke-width: 4; }
+
+.status[data-state="ok"] .link { --state: var(--ok); }
+.status[data-state="ok"] .wire { stroke-dasharray: none; }
+.status[data-state="ok"] .mark-ok { display: inline; }
+
+.status[data-state="missing"] .link,
+.status[data-state="old"] .link { --state: var(--off); }
+.status[data-state="missing"] .wire,
+.status[data-state="old"] .wire { stroke-dasharray: 26 30; }
+.status[data-state="missing"] .mark-off,
+.status[data-state="old"] .mark-off { display: inline; }
+
+@keyframes flow { to { stroke-dashoffset: -24; } }
+
+.status h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.375rem; }
+.status p { color: var(--muted); }
+.status p:empty { display: none; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.125rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { border-color: var(--accent); }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.button.primary:hover { filter: brightness(1.08); }
+.button[hidden] { display: none; }
+.button:disabled { opacity: 0.5; cursor: default; border-color: var(--line); }
+
+/* Sections */
+
+section + section, section + details { margin-top: 2.5rem; }
+section > h2 { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.875rem; }
+
+.steps {
+  list-style: none;
+  counter-reset: step;
+  margin: 0;
+  padding: 0;
+}
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.5rem;
+  margin-bottom: 0.875rem;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.code { position: relative; margin-top: 0.625rem; }
+pre {
+  margin: 0;
+  padding: 0.875rem 5.5rem 0.875rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-x: auto;
+}
+code { font: 0.875rem/1.6 ui-monospace, "SF Mono", "DejaVu Sans Mono", monospace; }
+.copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); }
+.copy[data-done] { color: var(--ok); border-color: var(--ok); }
+
+.note { color: var(--muted); font-size: 0.875rem; margin-top: 0.25rem; }
+
+/* Why */
+
+.why {
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.why summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 600;
+  list-style-position: inside;
+}
+.why summary:hover { color: var(--accent); }
+.why p { color: var(--muted); }
+.why[open] { padding-bottom: 0.5rem; }
+
+footer {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status[data-state="checking"] .wire { animation: none; }
+  .wire, .badge circle { transition: none; }
+}
+
+@media (max-width: 480px) {
+  main { padding-top: 2.25rem; }
+  .brand h1 { font-size: 1.875rem; }
+  .status { padding: 1.125rem; }
+  .code { display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; }
+  .code pre { width: 100%; padding-right: 1rem; }
+  .copy { position: static; order: -1; }
+}

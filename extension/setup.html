@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoxKey</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <h1>FoxKey</h1>
+      <p data-i18n="setupTagline">Sign in to websites with the passkeys on your phone.</p>
+    </header>
+
+    <section class="status" id="status" data-state="checking" aria-live="polite">
+      <svg class="link" viewBox="0 0 320 96" aria-hidden="true" focusable="false">
+        <g class="device">
+          <rect x="14" y="18" width="84" height="54" rx="6"/>
+          <path d="M4 80h104l-6 8H10z"/>
+        </g>
+        <g class="device">
+          <rect x="246" y="10" width="44" height="76" rx="9"/>
+          <path d="M261 77h14"/>
+        </g>
+        <path class="wire" d="M118 48H226"/>
+        <g class="badge">
+          <circle cx="172" cy="48" r="15"/>
+          <path class="mark mark-ok" d="M165 48.5l5 5 9-10"/>
+          <path class="mark mark-off" d="M166 42l12 12M178 42l-12 12"/>
+          <path class="mark mark-wait" d="M165 48h.01M172 48h.01M179 48h.01"/>
+        </g>
+      </svg>
+
+      <div class="status-text">
+        <h2 id="status-title" data-i18n="setupCheckingTitle">Looking for the Bluetooth helper…</h2>
+        <p id="status-body"></p>
+        <div class="actions">
+          <a class="button primary" id="download" data-i18n="setupDownload" target="_blank" rel="noopener noreferrer" hidden>Download the helper</a>
+          <button class="button" id="recheck" type="button" data-i18n="setupRecheck">Check again</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" hidden>
+      <h2 data-i18n="setupInstallTitle">Install the helper</h2>
+      <ol class="steps">
+        <li>
+          <span data-i18n="setupInstall1">Download foxkey-bridge-….tar.gz from the releases page.</span>
+        </li>
+        <li>
+          <span data-i18n="setupInstall2">Open a terminal in the folder where you saved it and run:</span>
+          <div class="code">
+            <pre><code id="commands">tar xzf foxkey-bridge-*.tar.gz
+cd foxkey-bridge-*/
+bash install.sh</code></pre>
+            <button class="copy" id="copy" type="button" data-i18n="setupCopy">Copy</button>
+          </div>
+        </li>
+        <li>
+          <span data-i18n="setupInstall3">Come back here and press “Check again”. No need to restart Firefox.</span>
+        </li>
+      </ol>
+      <p class="note" data-i18n="setupInstallNote">Needs BlueZ and a Bluetooth adapter with BLE support. No root access needed. The Snap version of Firefox can’t run the helper; the Flatpak version needs an extra step described in the README.</p>
+    </section>
+
+    <section>
+      <h2 data-i18n="setupHowTitle">How signing in works</h2>
+      <ol class="steps">
+        <li data-i18n="setupHow1">On a website, choose to sign in with a passkey.</li>
+        <li data-i18n="setupHow2">Scan the QR code that appears with your phone’s camera.</li>
+        <li data-i18n="setupHow3">Confirm on your phone. Bluetooth needs to be on, on both devices.</li>
+      </ol>
+    </section>
+
+    <details class="why">
+      <summary data-i18n="setupWhyTitle">Why does FoxKey need a separate program?</summary>
+      <p data-i18n="setupWhy1">Your phone proves it’s right next to your computer over Bluetooth, but Firefox doesn’t let extensions use Bluetooth. The helper fills that gap and does nothing else.</p>
+      <p data-i18n="setupWhy2">It listens for your phone’s Bluetooth signal and hands it to FoxKey. It never sees your passkeys, doesn’t know which sites you visit and never connects to the internet. Everything else happens inside FoxKey, and all of its code is public.</p>
+    </details>
+
+    <footer>
+      <a id="source" data-i18n="setupSource" target="_blank" rel="noopener noreferrer">Source code</a>
+      <a id="issues" data-i18n="setupReport" target="_blank" rel="noopener noreferrer">Report a problem</a>
+    </footer>
+  </main>
+  <script src="setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+{
+  "extDescription": {
+    "message": "Sign in with your phone's passkeys via QR code (FIDO hybrid) on Firefox and Zen for Linux. Requires a small open-source Bluetooth bridge.",
+    "description": "Extension description shown on AMO and in the add-ons manager."
+  },
+  "overlayCreate": {
+    "message": "Create a passkey with your phone",
+    "description": "Overlay title when registering."
+  },
+  "overlayGet": {
+    "message": "Sign in with your phone’s passkey",
+    "description": "Overlay title when signing in."
+  },
+  "overlayStarting": {
+    "message": "Getting ready…"
+  },
+  "overlayWaitingPhone": {
+    "message": "Scan the QR code with your phone’s camera. Bluetooth must be on for both devices."
+  },
+  "overlayPhoneConnected": {
+    "message": "Phone connected."
+  },
+  "overlayWaitingUser": {
+    "message": "Confirm on your phone…"
+  },
+  "overlayOther": {
+    "message": "Use another method",
+    "description": "Button: fall back to Firefox's own WebAuthn UI."
+  },
+  "overlayCancel": {
+    "message": "Cancel"
+  },
+  "overlayLost": {
+    "message": "The bridge stopped unexpectedly."
+  },
+  "overlayQrAlt": {
+    "message": "QR code",
+    "description": "Alt text of the QR image."
+  },
+  "setupTagline": {
+    "message": "Sign in to websites with the passkeys on your phone.",
+    "description": "Subtitle under the FoxKey heading."
+  },
+  "setupCheckingTitle": {
+    "message": "Looking for the Bluetooth helper…"
+  },
+  "setupOkTitle": {
+    "message": "You’re all set"
+  },
+  "setupOkBody": {
+    "message": "The Bluetooth helper is installed (version $1). Next time a website asks for a passkey, a QR code will appear in Firefox.",
+    "description": "$1 = helper version."
+  },
+  "setupMissingTitle": {
+    "message": "One more thing to install"
+  },
+  "setupMissingBody": {
+    "message": "FoxKey needs a small helper program to use your computer’s Bluetooth. Until it’s installed, websites will keep using Firefox’s usual sign-in."
+  },
+  "setupOldTitle": {
+    "message": "The helper needs an update"
+  },
+  "setupOldBody": {
+    "message": "You have version $1, but FoxKey needs $2 or newer. Install the new one the same way; it replaces the old one.",
+    "description": "$1 = installed version, $2 = minimum version."
+  },
+  "setupUnknownVersion": {
+    "message": "an unknown version",
+    "description": "Used as $1 in setupOldBody."
+  },
+  "setupDownload": {
+    "message": "Download the helper"
+  },
+  "setupRecheck": {
+    "message": "Check again"
+  },
+  "setupInstallTitle": {
+    "message": "Install the helper"
+  },
+  "setupInstall1": {
+    "message": "Download foxkey-bridge-….tar.gz from the releases page."
+  },
+  "setupInstall2": {
+    "message": "Open a terminal in the folder where you saved it and run:"
+  },
+  "setupInstall3": {
+    "message": "Come back here and press “Check again”. No need to restart Firefox.",
+    "description": "Must match setupRecheck."
+  },
+  "setupCopy": {
+    "message": "Copy"
+  },
+  "setupCopied": {
+    "message": "Copied"
+  },
+  "setupInstallNote": {
+    "message": "Needs BlueZ and a Bluetooth adapter with BLE support. No root access needed. The Snap version of Firefox can’t run the helper; the Flatpak version needs an extra step described in the README."
+  },
+  "setupHowTitle": {
+    "message": "How signing in works"
+  },
+  "setupHow1": {
+    "message": "On a website, choose to sign in with a passkey."
+  },
+  "setupHow2": {
+    "message": "Scan the QR code that appears with your phone’s camera."
+  },
+  "setupHow3": {
+    "message": "Confirm on your phone. Bluetooth needs to be on, on both devices."
+  },
+  "setupWhyTitle": {
+    "message": "Why does FoxKey need a separate program?"
+  },
+  "setupWhy1": {
+    "message": "Your phone proves it’s right next to your computer over Bluetooth, but Firefox doesn’t let extensions use Bluetooth. The helper fills that gap and does nothing else."
+  },
+  "setupWhy2": {
+    "message": "It listens for your phone’s Bluetooth signal and hands it to FoxKey. It never sees your passkeys, doesn’t know which sites you visit and never connects to the internet. Everything else happens inside FoxKey, and all of its code is public."
+  },
+  "setupSource": {
+    "message": "Source code"
+  },
+  "setupReport": {
+    "message": "Report a problem"
+  },
+  "errBluetoothOff": {
+    "message": "The computer’s Bluetooth is turned off."
+  },
+  "errNoAdapter": {
+    "message": "No Bluetooth adapter found (is bluetoothd running?)."
+  },
+  "errBluetoothUnavailable": {
+    "message": "Bluetooth unavailable: $1",
+    "description": "$1 = technical detail from the bridge (English)."
+  },
+  "errBridgeClosed": {
+    "message": "The Bluetooth bridge closed unexpectedly."
+  },
+  "errTunnelConnect": {
+    "message": "Could not connect to the tunnel server."
+  },
+  "errTunnelNoResponse": {
+    "message": "The tunnel server is not responding."
+  },
+  "errPhoneDisconnected": {
+    "message": "Connection to the phone closed (code $1).",
+    "description": "$1 = WebSocket close code."
+  },
+  "errInvalidOptions": {
+    "message": "Invalid options: $1",
+    "description": "$1 = technical detail (English)."
+  },
+  "errBadResponse": {
+    "message": "Invalid response from the phone."
+  },
+  "errBadCrypto": {
+    "message": "Decryption failed: the phone sent unexpected data."
+  },
+  "errInternalBridge": {
+    "message": "Internal error (details in the console)."
+  },
+  "errReplaced": {
+    "message": "Replaced by a new request."
+  },
+  "errInvalidUrl": {
+    "message": "Invalid URL."
+  },
+  "errInsecureContext": {
+    "message": "Insecure context."
+  },
+  "errTabNotActive": {
+    "message": "The tab is not in the foreground."
+  },
+  "errBadRpId": {
+    "message": "The RP ID is not valid for this origin."
+  },
+  "errMissingChallenge": {
+    "message": "Missing challenge."
+  },
+  "errInternal": {
+    "message": "Internal error."
+  },
+  "errPhoneNotDetected": {
+    "message": "Timed out: the phone was not detected."
+  },
+  "errHandshakeTimeout": {
+    "message": "The phone did not answer the handshake."
+  },
+  "errConnectTimeout": {
+    "message": "The phone did not finish connecting."
+  },
+  "errConfirmTimeout": {
+    "message": "Timed out: no confirmation from the phone."
+  },
+  "errPhoneClosed": {
+    "message": "The phone closed the connection."
+  },
+  "errTimeout": {
+    "message": "Timed out.",
+    "description": "Generic fallback for timeouts."
+  },
+  "errTunnel": {
+    "message": "Connection to the phone failed.",
+    "description": "Generic fallback for tunnel errors."
+  },
+  "errProtocol": {
+    "message": "The phone sent an unexpected message.",
+    "description": "Generic fallback for protocol errors."
+  },
+  "errBluetooth": {
+    "message": "Bluetooth error.",
+    "description": "Generic fallback for Bluetooth errors."
+  },
+  "errCtapExists": {
+    "message": "A passkey for this site already exists on the phone."
+  },
+  "errCtapAlg": {
+    "message": "The phone does not support this algorithm."
+  },
+  "errCtapDenied": {
+    "message": "The operation was declined on the phone."
+  },
+  "errCtapNoCred": {
+    "message": "No passkey for this site on the phone."
+  },
+  "errCtapTimeout": {
+    "message": "The operation timed out on the phone."
+  },
+  "errCtapNotAllowed": {
+    "message": "The phone did not allow the operation."
+  },
+  "errCtapUnknown": {
+    "message": "CTAP error $1 from the phone.",
+    "description": "$1 = hex status code, e.g. 0x7f."
+  }
+}
