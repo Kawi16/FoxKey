@@ -3,6 +3,9 @@
 #
 # Usage: bash install.sh [options]
 #   --flatpak      also set up Flatpak Firefox/Zen without asking which ones
+#                  (sandboxed: the browser only gets access to BlueZ)
+#   --flatpak-host like --flatpak, but start the bridge with flatpak-spawn --host.
+#                  Grants org.freedesktop.Flatpak: the sandbox is effectively gone
 #   --no-flatpak   ignore Flatpak browsers even if installed
 #   -y, --yes      don't ask for confirmation (including the Flatpak permission)
 #   --uninstall    remove the bridge, manifests, wrappers and granted permissions
@@ -31,6 +34,8 @@ die()  { printf 'Error: %s\n' "$*" >&2; exit 1; }
 usage() { sed -n '2,/^[^#]/s/^# \{0,1\}//p' "${BASH_SOURCE[0]}"; }
 
 ASSUME_YES=0
+FLATPAK_HOST=0
+PERM_TEXT="Bluetooth (BlueZ) access"
 
 ask() {
   local prompt="$1" default="$2" reply=""
@@ -191,9 +196,11 @@ flatpak_warning() {
   say ""
 }
 
-install_flatpak_app() {
+# Old behaviour (--flatpak-host): the browser starts the bridge outside the sandbox
+# with flatpak-spawn --host. Needs org.freedesktop.Flatpak.
+install_flatpak_app_host() {
   local app="$1" wrapper dir quoted
-  say "Flatpak: $app"
+  say "Flatpak: $app (host mode)"
   wrapper="$HOME/.var/app/$app/data/foxkey/foxkey-bridge-flatpak"
   mkdir -p "$(dirname -- "$wrapper")"
   quoted="'$(printf '%s' "$BIN" | sed "s/'/'\\\\''/g")'"
@@ -209,6 +216,60 @@ install_flatpak_app() {
     mkdir -p "$FLATPAK_MARK_DIR"
     : >"$FLATPAK_MARK_DIR/$app"
     say "  granted org.freedesktop.Flatpak to $app (--uninstall will revoke it)"
+  fi
+}
+
+# Default behaviour (--flatpak): the bridge runs inside the sandbox. It only talks
+# to BlueZ over the system D-Bus, so the browser just needs org.bluez access.
+install_flatpak_app_sandboxed() {
+  local app="$1" dir bin_dir fbin tmp perms reply
+  say "Flatpak: $app (sandboxed)"
+  bin_dir="$HOME/.var/app/$app/data/foxkey"
+  fbin="$bin_dir/foxkey-bridge"
+  mkdir -p "$bin_dir"
+  tmp="$(mktemp "$bin_dir/.foxkey-bridge.XXXXXX")"
+  cp -- "$BIN" "$tmp"
+  chmod 755 "$tmp"
+  mv -f -- "$tmp" "$fbin"
+  rm -f -- "$bin_dir/foxkey-bridge-flatpak"   # old flatpak-spawn wrapper, if any
+  say "  program: $fbin"
+  while IFS= read -r dir; do write_manifest "$dir" "$fbin"; done < <(flatpak_native_dirs "$app")
+
+  perms="$(flatpak override --user --show "$app" 2>/dev/null || true)"
+
+  if grep -q 'org\.bluez=talk' <<<"$perms"; then
+    say "  $app already has access to org.bluez"
+  else
+    flatpak override --user --system-talk-name=org.bluez "$app"
+    mkdir -p "$FLATPAK_MARK_DIR"
+    : >"$FLATPAK_MARK_DIR/$app.bluez"
+    say "  granted org.bluez (system bus) to $app (--uninstall will revoke it)"
+  fi
+
+  if grep -q 'org\.freedesktop\.Flatpak=talk' <<<"$perms"; then
+    if [[ -f "$FLATPAK_MARK_DIR/$app" ]]; then
+      flatpak override --user --no-talk-name=org.freedesktop.Flatpak "$app"
+      rm -f -- "$FLATPAK_MARK_DIR/$app"
+      say "  revoked the old org.freedesktop.Flatpak permission from $app"
+    else
+      warn "$app still has org.freedesktop.Flatpak (not granted by this script). Revoke it with: flatpak override --user --no-talk-name=org.freedesktop.Flatpak $app"
+    fi
+  fi
+
+  reply="$(printf '\x0c\x00\x00\x00{"t":"ping"}' |
+    timeout 10 flatpak run --command="$fbin" "$app" 2>/dev/null | tail -c +5 || true)"
+  if [[ "$reply" == '{"t":"pong"'* ]]; then
+    say "  self-test inside the sandbox: ok"
+  else
+    warn "the bridge did not answer inside the $app sandbox."
+  fi
+}
+
+install_flatpak_app() {
+  if [[ "$FLATPAK_HOST" == 1 ]]; then
+    install_flatpak_app_host "$1"
+  else
+    install_flatpak_app_sandboxed "$1"
   fi
 }
 
@@ -244,17 +305,17 @@ do_install() {
     die "no Flatpak Firefox or Zen found (${FLATPAK_APPS[*]})."
   fi
   if [[ ${#apps[@]} -gt 0 ]]; then
-    flatpak_warning
+    if [[ "$FLATPAK_HOST" == 1 ]]; then flatpak_warning; fi
     local app
     if [[ "$flatpak_mode" == yes ]]; then
-      if [[ "$ASSUME_YES" == 1 ]] || { [[ -t 0 ]] && ask "Grant the permission to: ${apps[*]}?" n; }; then
+      if [[ "$ASSUME_YES" == 1 ]] || { [[ -t 0 ]] && ask "Grant $PERM_TEXT to: ${apps[*]}?" n; }; then
         chosen=("${apps[@]}")
       else
         warn "Flatpak permission not confirmed: Flatpak browsers were left untouched (without a terminal, pass --yes)."
       fi
     else
       for app in "${apps[@]}"; do
-        if ask "Set up $app (Flatpak) and grant that permission?" n; then
+        if ask "Set up $app (Flatpak) and grant $PERM_TEXT?" n; then
           chosen+=("$app")
         else
           say "  skipped $app (run again with --flatpak to set it up)"
@@ -280,7 +341,7 @@ do_uninstall() {
   for app in "${FLATPAK_APPS[@]}"; do
     if [[ -d "$HOME/.var/app/$app/data/foxkey" ]]; then
       rm -rf -- "$HOME/.var/app/$app/data/foxkey"
-      say "  removed the Flatpak wrapper for $app"
+      say "  removed the Flatpak files for $app"
     fi
     if [[ -f "$FLATPAK_MARK_DIR/$app" ]]; then
       if command -v flatpak >/dev/null &&
@@ -288,6 +349,14 @@ do_uninstall() {
         say "  revoked org.freedesktop.Flatpak from $app"
       else
         warn "could not revoke the permission from $app: flatpak override --user --no-talk-name=org.freedesktop.Flatpak $app"
+      fi
+    fi
+    if [[ -f "$FLATPAK_MARK_DIR/$app.bluez" ]]; then
+      if command -v flatpak >/dev/null &&
+        flatpak override --user --no-system-talk-name=org.bluez "$app" 2>/dev/null; then
+        say "  revoked org.bluez from $app"
+      else
+        warn "could not revoke org.bluez from $app: flatpak override --user --no-system-talk-name=org.bluez $app"
       fi
     fi
   done
@@ -305,6 +374,11 @@ main() {
     case "$arg" in
       --uninstall) mode=uninstall ;;
       --flatpak) flatpak=yes ;;
+      --flatpak-host)
+        flatpak=yes
+        FLATPAK_HOST=1
+        PERM_TEXT="org.freedesktop.Flatpak (FULL system access)"
+        ;;
       --no-flatpak) flatpak=no ;;
       -y | --yes) ASSUME_YES=1 ;;
       -h | --help) usage; exit 0 ;;
