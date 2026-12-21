@@ -29,7 +29,7 @@ FoxKey has two parts:
 
 | Part | What it does | Where to get it |
 |---|---|---|
-| Extension (`extension/`) | Holds all the logic: intercepts `navigator.credentials`, shows the QR code, decrypts the phone's Bluetooth advert, opens the end-to-end encrypted (Noise) tunnel to the phone, speaks CTAP2 and verifies the response. | Firefox add-ons |
+| Extension (`extension/`) | Holds all the logic: intercepts `navigator.credentials`, shows the QR code, decrypts the phone's Bluetooth advert, opens the end-to-end encrypted (Noise) tunnel to the phone, speaks CTAP2 and verifies the response. | [Firefox Add-ons](https://addons.mozilla.org/it/addon/foxkey) |
 | Bridge (`bridge/`, Go) | Scans Bluetooth only: asks BlueZ for BLE adverts with the FIDO UUIDs and passes them to the extension unchanged. | [Releases](https://github.com/Kawi16/FoxKey/releases) |
 
 The bridge exists because Firefox gives extensions no Bluetooth access (it doesn't implement
@@ -47,13 +47,14 @@ Without the bridge, FoxKey breaks nothing: every request is passed on to Firefox
 
 - Linux on x86_64 or ARM64
 - BlueZ (`bluetoothd` running) and a Bluetooth adapter with BLE support
-- Firefox ≥ 142 or Zen (not the Snap package; Flatpak only with extra steps, [see below](#flatpak))
+- Firefox ≥ 142 or Zen (not the Snap package; Flatpak needs one extra option, [see below](#flatpak))
 - A phone with passkeys: Android with Google Password Manager, or iPhone/iPad with iCloud Keychain
 
 ### 1. Install the extension
 
-Install FoxKey in Firefox. On first install it opens a setup page that shows whether the
-bridge is installed (reopen it any time from *Add-ons → FoxKey → Options*).
+Install FoxKey from [Firefox Add-ons](https://addons.mozilla.org/it/addon/foxkey). On first install
+it opens a setup page that shows whether the bridge is installed (reopen it any time from
+*Add-ons → FoxKey → Options*).
 
 ### 2. Install the bridge
 
@@ -78,20 +79,36 @@ the release notes.
 On the FoxKey setup page, press *Check again*. No browser restart needed.
 
 To update, run `install.sh` from the new release. To uninstall, run `bash install.sh --uninstall`
-(it also revokes the Flatpak permission, if the script granted it).
+(it also revokes any Flatpak permission the script granted).
 
 ### Flatpak
 
-Not recommended. `bash install.sh --flatpak` lets a Flatpak Firefox or Zen start the bridge
-outside the sandbox with `flatpak-spawn --host`. That requires granting the browser
+Flatpak Firefox and Zen are supported. `bash install.sh --flatpak` copies the bridge into the
+browser's own data directory (`~/.var/app/<app>/data/foxkey/`) and runs it inside the sandbox.
+The only permission it grants is access to BlueZ on the system bus (`org.bluez`). The script
+asks before doing it.
+
+To revoke just that permission later (`--uninstall` does it too):
+
+```bash
+flatpak override --user --no-system-talk-name=org.bluez app.zen_browser.zen   # or org.mozilla.firefox
+```
+
+#### Host mode (not recommended)
+
+`bash install.sh --flatpak-host` lets the browser start the bridge outside the sandbox with
+`flatpak-spawn --host`. That requires granting the browser
 `--talk-name=org.freedesktop.Flatpak`, and **that permission alone lets the browser run any
 command on your system**, so the sandbox is effectively gone. The script asks before doing it.
 
-To revoke just that permission later:
+To revoke that permission later:
 
 ```bash
 flatpak override --user --no-talk-name=org.freedesktop.Flatpak app.zen_browser.zen   # or org.mozilla.firefox
 ```
+
+If you installed an earlier version that used this mode, running `install.sh --flatpak` again
+switches to the sandboxed setup and revokes the old permission if the script had granted it.
 
 ## Usage
 
